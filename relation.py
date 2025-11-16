@@ -20,7 +20,8 @@ def matmul(a, b):
     m = [[0 for _ in range(5)] for _ in range(5)]
     for i in range(5):
         for j in range(5):
-            m[i][j] = sum([a[i][k] * b[k][j] for k in range(5)])
+            for k in range(5):
+                m[i][j] |= int(a[i][k] and b[k][j])
     return m
 
 
@@ -75,7 +76,7 @@ def is_equivalence(m):
 def show_equivalence_class(m):
     for i, row in enumerate(m):
         print(f'{i+1}의 동치류: [', end='')
-        print(' '.join([row[j] for j in row if row[j] > 0]), end='')
+        print(' '.join([str(j + 1) for j in range(5) if row[j] > 0]), end='')
         print(']')
 
 
